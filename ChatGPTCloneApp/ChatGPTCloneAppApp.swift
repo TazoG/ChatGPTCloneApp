@@ -9,7 +9,12 @@ import SwiftUI
 
 @main
 struct ChatGPTCloneAppApp: App {
-    @StateObject private var viewModel = ChatViewModel(networkService: GeminiNetworkService())
+    @State private var viewModel: ChatViewModel
+    
+    @MainActor
+    init() {
+        _viewModel = State(initialValue: ChatViewModel(networkService: GeminiNetworkService()))
+    }
 
     var body: some Scene {
         WindowGroup {

@@ -15,24 +15,17 @@ final class GeminiNetworkService: NetworkService {
 
     init(apiKey: String? = ProcessInfo.processInfo.environment["GEMINI_API_KEY"],
          session: URLSession = .shared) {
-        guard let key = apiKey else {
-            fatalError("❌ GEMINI_API_KEY not found in environment")
-        }
-
-        self.apiKey = key
+        self.apiKey = apiKey ?? ""
         self.session = session
     }
 
+    #if DEBUG
     func fetchAvailableModels() async throws {
-        let apiKey = ProcessInfo.processInfo.environment["GEMINI_API_KEY"] ?? ""
         guard !apiKey.isEmpty else {
-            print("❌ GEMINI_API_KEY არ მოიძებნა")
-            return
+            throw GeminiNetworkError.missingAPIKey
         }
-
         let url = URL(string: "https://generativelanguage.googleapis.com/v1beta/models?key=\(apiKey)")!
-        let (data, _) = try await URLSession.shared.data(from: url)
-
+        let (data, _) = try await session.data(from: url)
         let modelList = try JSONDecoder().decode(ModelList.self, from: data)
 
         print("✅ ხელმისაწვდომი მოდელები:")
@@ -42,8 +35,12 @@ final class GeminiNetworkService: NetworkService {
         }
     }
 
+    #endif
     func sendMessage(_ message: String) async throws -> String {
 //        try await fetchAvailableModels()
+        guard !apiKey.isEmpty else {
+            throw GeminiNetworkError.missingAPIKey
+        }
         var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: false)!
         components.queryItems = [URLQueryItem(name: "key", value: apiKey)]
 
@@ -77,4 +74,3 @@ final class GeminiNetworkService: NetworkService {
         }
     }
 }
-

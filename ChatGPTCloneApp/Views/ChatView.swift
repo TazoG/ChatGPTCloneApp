@@ -6,16 +6,12 @@
 //
 
 import SwiftUI
+import Observation
 
 struct ChatView: View {
-    @StateObject private var viewModel: ChatViewModel
+    @Bindable var viewModel: ChatViewModel
     @State private var userInput: String = ""
-    @FocusState private var isInputFocused: Bool
     @Namespace private var bottomID
-
-    init(viewModel: ChatViewModel) {
-        _viewModel = StateObject(wrappedValue: viewModel)
-    }
 
     var body: some View {
         ZStack {
@@ -42,12 +38,12 @@ struct ChatView: View {
     }
 
     private func send() {
-        let trimmed = userInput.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return }
-
-        viewModel.sendMessage(trimmed)
+        guard !userInput.isBlank else { return }
+        let text = userInput
+        Task {
+            await viewModel.sendMessage(text)
+        }
         userInput = ""
-        isInputFocused = false
     }
 }
 

@@ -44,10 +44,8 @@ struct ChatInputBarView: View {
         }
 
     private func handleSend() {
-        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return }
+        guard !text.isBlank else { return }
         onSend()
-        text = ""
         isFocused = false
     }
 }
@@ -68,4 +66,3 @@ struct ChatInputBarView: View {
         .ignoresSafeArea()
     )
 }
-

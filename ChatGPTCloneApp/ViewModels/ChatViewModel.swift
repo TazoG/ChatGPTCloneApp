@@ -6,12 +6,14 @@
 //
 
 import Foundation
+import Observation
 
 @MainActor
-final class ChatViewModel: ObservableObject {
-    @Published var messages: [Message] = []
-    @Published var isLoading: Bool = false
-    @Published var error: IdentifiableError?
+@Observable
+final class ChatViewModel {
+    var messages: [Message] = []
+    var isLoading: Bool = false
+    var error: IdentifiableError?
 
     private let networkService: NetworkService
 
@@ -19,30 +21,29 @@ final class ChatViewModel: ObservableObject {
         self.networkService = networkService
     }
 
-//    func testModels() {
-//        Task {
+//    func testModels() async {
+//        do {
 //            try await (networkService as? GeminiNetworkService)?.fetchAvailableModels()
+//        } catch {
+//            self.error = IdentifiableError(message: error.localizedDescription)
 //        }
 //    }
 
-    func sendMessage(_ text: String) {
-        guard !text.trimmingCharacters(in: .whitespaces).isEmpty else { return }
+    func sendMessage(_ text: String) async {
+        guard !text.isBlank else { return }
 
         let userMessage = Message(isUser: true, content: text)
         messages.append(userMessage)
         isLoading = true
         error = nil
 
-        Task {
-            do {
-                let response = try await networkService.sendMessage(text)
-                let geminiMessage = Message(isUser: false, content: response)
-                messages.append(geminiMessage)
-            } catch {
-                self.error = IdentifiableError(message: error.localizedDescription)
-            }
-            isLoading = false
+        do {
+            let response = try await networkService.sendMessage(text)
+            let geminiMessage = Message(isUser: false, content: response)
+            messages.append(geminiMessage)
+        } catch {
+            self.error = IdentifiableError(message: error.localizedDescription)
         }
+        isLoading = false
     }
 }
-
