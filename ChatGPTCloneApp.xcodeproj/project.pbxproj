@@ -26,6 +26,9 @@
 		DAAC0AE12E04938E0006D33E /* MessageBubbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAAC0AE02E04938D0006D33E /* MessageBubbleView.swift */; };
 		DAAC0AE32E0494C60006D33E /* IdentifiableError.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAAC0AE22E0494C60006D33E /* IdentifiableError.swift */; };
 		DAAC0AE52E04959C0006D33E /* MockNetworkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAAC0AE42E04959C0006D33E /* MockNetworkService.swift */; };
+		DAF0B0012F00000000000001 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAF0C0012F00000000000001 /* ContentView.swift */; };
+		DAF0B0022F00000000000002 /* ChatSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAF0C0022F00000000000002 /* ChatSession.swift */; };
+		DAF0B0032F00000000000003 /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAF0C0032F00000000000003 /* ChatMessage.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -50,6 +53,9 @@
 		DAAC0AE02E04938D0006D33E /* MessageBubbleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageBubbleView.swift; sourceTree = "<group>"; };
 		DAAC0AE22E0494C60006D33E /* IdentifiableError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IdentifiableError.swift; sourceTree = "<group>"; };
 		DAAC0AE42E04959C0006D33E /* MockNetworkService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockNetworkService.swift; sourceTree = "<group>"; };
+		DAF0C0012F00000000000001 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		DAF0C0022F00000000000002 /* ChatSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatSession.swift; sourceTree = "<group>"; };
+		DAF0C0032F00000000000003 /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -121,6 +127,8 @@
 				DAAC0ACB2E04738A0006D33E /* Message.swift */,
 				DAAC0ACD2E0473A30006D33E /* GeminiResponse.swift */,
 				DAA9D06A2E1C7C9600405D5C /* ModelList.swift */,
+				DAF0C0022F00000000000002 /* ChatSession.swift */,
+				DAF0C0032F00000000000003 /* ChatMessage.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -129,6 +137,7 @@
 			isa = PBXGroup;
 			children = (
 				DAAC0ADE2E0493570006D33E /* ChatView.swift */,
+				DAF0C0012F00000000000001 /* ContentView.swift */,
 				DAABE3A92E1DA2C2006E8310 /* Components */,
 			);
 			path = Views;
@@ -249,6 +258,9 @@
 				DAAC0AE52E04959C0006D33E /* MockNetworkService.swift in Sources */,
 				DAABE3AD2E1DAB22006E8310 /* MessagesListView.swift in Sources */,
 				DAAC0AB92E046D040006D33E /* ChatGPTCloneAppApp.swift in Sources */,
+				DAF0B0012F00000000000001 /* ContentView.swift in Sources */,
+				DAF0B0022F00000000000002 /* ChatSession.swift in Sources */,
+				DAF0B0032F00000000000003 /* ChatMessage.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

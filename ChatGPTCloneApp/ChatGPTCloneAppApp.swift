@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct ChatGPTCloneAppApp: App {
@@ -18,9 +19,8 @@ struct ChatGPTCloneAppApp: App {
 
     var body: some Scene {
         WindowGroup {
-            NavigationStack {
-                ChatView(viewModel: viewModel)
-            }
+            ContentView(viewModel: viewModel)
         }
+        .modelContainer(for: [ChatSession.self, ChatMessage.self])
     }
 }
